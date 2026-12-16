@@ -1,8 +1,16 @@
 <?php
-// Configuração local padrão do XAMPP.
+// As variáveis de ambiente permitem usar outra conta sem publicar a senha.
+$usuario = getenv('ESTANTE_USUARIO') ?: 'root';
+$senha = getenv('ESTANTE_SENHA');
+if ($senha === false) {
+    $senha = '';
+}
+if (!extension_loaded('mysqli')) {
+    exit('Ative a extensão mysqli no php.ini e reinicie o servidor PHP.');
+}
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 try {
-    $conexao = mysqli_connect('127.0.0.1', 'root', '', '', 3306);
+    $conexao = mysqli_connect('127.0.0.1', $usuario, $senha, '', 3306);
     mysqli_set_charset($conexao, 'utf8mb4');
 
     // Executa apenas o script local de instalação na primeira conexão.
@@ -17,5 +25,5 @@ try {
     mysqli_select_db($conexao, 'estante_uc12');
 } catch (mysqli_sql_exception $erro) {
     http_response_code(503);
-    exit('Confira se o MySQL do XAMPP está ligado e revise os dados em conexao.php.');
+    exit('Confira se o MySQL está ativo na porta 3306, as credenciais e a permissão de criar o banco estante_uc12.');
 }

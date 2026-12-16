@@ -1,5 +1,5 @@
 Tema: Estante, biblioteca pessoal com cadastro de livros por gênero.
 Login: henrique
 Senha: Estante27
-Execução: ligue o MySQL do XAMPP e rode php -S 127.0.0.1:8085 na pasta. Abra http://127.0.0.1:8085 (banco automático no primeiro login).
-Pendências: nenhuma funcionalidade obrigatória pendente. Requer PHP com mysqli e MySQL local na porta 3306 (root sem senha).
+Com MySQL ativo (127.0.0.1:3306, root sem senha por padrão) e PHP com MySQLi, rode php -S localhost:8000 nesta pasta e abra http://localhost:8000. O primeiro login cria o banco.
+Pendências: nenhuma funcionalidade obrigatória pendente. Para outra conta MySQL, defina ESTANTE_USUARIO e ESTANTE_SENHA no terminal antes de iniciar o PHP.
